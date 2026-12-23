@@ -1,0 +1,55 @@
+{
+  "model_name": "xgboost",
+  "threshold": 0.9500000000000001,
+  "review_cost_eur": 5.0,
+  "test": {
+    "pr_auc": 0.7914045145868271,
+    "roc_auc": 0.9740725766285209,
+    "base_rate": 0.001316667251852112,
+    "threshold": 0.9500000000000001,
+    "tp": 57,
+    "fp": 8,
+    "fn": 18,
+    "tn": 56879,
+    "precision": 0.8769230769230769,
+    "recall": 0.76,
+    "f1": 0.8142857142857143,
+    "alert_rate": 0.0011411116182718304,
+    "fraud_amount_caught": 5090.990000000001,
+    "fraud_amount_missed": 2638.27,
+    "review_cost": 325.0,
+    "net_savings": 4765.990000000001,
+    "recall_at_90_precision": 0.7599999904632568
+  },
+  "valid": {
+    "pr_auc": 0.7790516322224549,
+    "roc_auc": 0.9790046517249119,
+    "base_rate": 0.0010006846789908884,
+    "threshold": 0.9500000000000001,
+    "tp": 43,
+    "fp": 5,
+    "fn": 14,
+    "tn": 56899,
+    "precision": 0.8958333333333334,
+    "recall": 0.7543859649122807,
+    "f1": 0.819047619047619,
+    "alert_rate": 0.0008426818349396956,
+    "fraud_amount_caught": 7756.2300000000005,
+    "fraud_amount_missed": 4474.860000000001,
+    "review_cost": 240.0,
+    "net_savings": 7516.2300000000005
+  },
+  "data": {
+    "file": "creditcard.csv",
+    "sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
+    "rows": 284807,
+    "frauds": 492,
+    "split": "time-ordered 60/20/20",
+    "test_time_range_hours": [
+      40.346666666666664,
+      47.99777777777778
+    ]
+  },
+  "trained_at": "2026-12-23T11:34:05+00:00",
+  "fast_mode": false
+}

@@ -1,0 +1,6 @@
+model,valid_pr_auc,valid_roc_auc,valid_recall_at_90_precision,test_pr_auc,test_roc_auc,fit_seconds
+logreg_balanced,0.7559,0.973,0.6667,0.7473,0.9815,0.95
+logreg_smote,0.7061,0.9664,0.4386,0.7403,0.9776,1.13
+random_forest,0.7649,0.9832,0.7368,0.8183,0.9599,55.96
+xgboost,0.7791,0.979,0.7544,0.7914,0.9741,2.09
+isolation_forest (no labels),0.0207,0.9337,0.0,0.0428,0.9541,
