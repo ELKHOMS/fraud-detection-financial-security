@@ -25,13 +25,16 @@ BAND_COLORS = {"low": "#2e7d32", "medium": "#f9a825", "high": "#ef6c00", "critic
 
 @st.cache_resource(show_spinner="Loading model...")
 def get_bundle():
-    if MODEL_PATH.exists():
-        return load_bundle(MODEL_PATH)
+    own = load_bundle(MODEL_PATH) if MODEL_PATH.exists() else None
+    if own is not None and not own["metrics"].get("fast_mode"):
+        return own  # a model you trained yourself
     if PRETRAINED_PATH.exists():
         try:
             return load_bundle(PRETRAINED_PATH)  # full-data model shipped with the repo
         except Exception:  # noqa: BLE001 - e.g. a library version that cannot read it
             pass
+    if own is not None:
+        return own
     train(SAMPLE_PATH, MODEL_PATH, fast=True, log=lambda *_: None)
     return load_bundle(MODEL_PATH)
 
