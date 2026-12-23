@@ -1,0 +1,19 @@
+[project]
+name = "fraudguard"
+version = "1.0.0"
+description = "Fraud detection and transaction risk scoring: ML models, anomaly detection, alert queue, API and dashboard."
+requires-python = ">=3.11"
+readme = "README.md"
+license = { text = "MIT" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::FutureWarning", "ignore::DeprecationWarning", "ignore::UserWarning"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501", "B008"]  # B008: FastAPI Depends() is the intended pattern
