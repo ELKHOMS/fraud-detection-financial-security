@@ -13,6 +13,8 @@ MODELS_DIR = ROOT / "models"
 REPORTS_DIR = ROOT / "reports"
 
 MODEL_PATH = Path(os.environ.get("FRAUDGUARD_MODEL", MODELS_DIR / "fraudguard.joblib"))
+# Model trained on the full 284,807-row dataset, shipped so the hosted demo shows real-data results.
+PRETRAINED_PATH = MODELS_DIR / "pretrained" / "fraudguard_full.joblib"
 DB_URL = os.environ.get("FRAUDGUARD_DB", f"sqlite:///{(DATA_DIR / 'fraudguard.db').as_posix()}")
 
 # Public copy of the ULB "Credit Card Fraud Detection" dataset that TensorFlow uses

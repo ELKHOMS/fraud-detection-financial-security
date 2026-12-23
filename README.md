@@ -8,6 +8,8 @@ A working fraud-detection platform for card transactions: it compares machine-le
 with a 0-100 risk score, explains every score, and gives analysts an alert queue to work through.
 It ships as a Python package with a CLI, a REST API (FastAPI) and an interactive dashboard (Streamlit).
 
+**Live demo:** https://elkhoms-fraud-detection.streamlit.app
+
 ![Overview](docs/screenshots/01_overview.png)
 
 ## Results on held-out data
@@ -103,7 +105,9 @@ uvicorn fraudguard.api:app --reload
 curl -X POST localhost:8000/score -H "Content-Type: application/json" -d @examples/transaction.json
 ```
 
-The dashboard trains a quick model on the sample by itself if no model file exists yet.
+The dashboard uses, in order: your own trained model (`models/fraudguard.joblib`), the full-data model shipped in
+`models/pretrained/` (5.7 MB, trained on all 284,807 transactions; scikit-learn and XGBoost are pinned so it loads),
+or a quick model it trains on the sample.
 
 Example API response for `examples/transaction.json` (a real fraud row from the sample):
 

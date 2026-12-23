@@ -6,5 +6,6 @@ __pycache__/
 .env
 data/raw/
 data/*.db
-models/
+models/*
+!models/pretrained/
 *.part

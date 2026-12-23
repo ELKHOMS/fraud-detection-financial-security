@@ -1,8 +1,8 @@
 pandas>=2.2
 numpy>=1.26
-scikit-learn>=1.5
-imbalanced-learn>=0.12
-xgboost>=2.0
+scikit-learn==1.10.0  # pinned: the shipped pre-trained model was saved with this version
+imbalanced-learn==0.14.2
+xgboost==3.5.0
 shap>=0.45
 sqlalchemy>=2.0
 fastapi>=0.110

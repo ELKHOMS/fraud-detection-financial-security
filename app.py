@@ -10,7 +10,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
-from fraudguard.config import DB_URL, MODEL_PATH, RAW_FEATURES, SAMPLE_PATH
+from fraudguard.config import DB_URL, MODEL_PATH, PRETRAINED_PATH, RAW_FEATURES, SAMPLE_PATH
 from fraudguard.data import DataValidationError, read_table, to_csv_bytes
 from fraudguard.db import ALERT_STATUSES, ALLOWED_MOVES, alert_summary, list_alerts, make_session_factory, save_scored, update_alert
 from fraudguard.evaluate import threshold_metrics
@@ -25,8 +25,14 @@ BAND_COLORS = {"low": "#2e7d32", "medium": "#f9a825", "high": "#ef6c00", "critic
 
 @st.cache_resource(show_spinner="Loading model...")
 def get_bundle():
-    if not MODEL_PATH.exists():
-        train(SAMPLE_PATH, MODEL_PATH, fast=True, log=lambda *_: None)
+    if MODEL_PATH.exists():
+        return load_bundle(MODEL_PATH)
+    if PRETRAINED_PATH.exists():
+        try:
+            return load_bundle(PRETRAINED_PATH)  # full-data model shipped with the repo
+        except Exception:  # noqa: BLE001 - e.g. a library version that cannot read it
+            pass
+    train(SAMPLE_PATH, MODEL_PATH, fast=True, log=lambda *_: None)
     return load_bundle(MODEL_PATH)
 
 
